@@ -1,0 +1,1117 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Chakravyuh Platform</title>
+<meta name="theme-color" content="#3C83F6">
+<meta name="description" content="Chakravyuh is the all-in-one marketing, sales and operations platform: CRM, landing pages, WhatsApp, email, automation, shop builder, LMS and white-label in one dashboard.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ============ Chakravyuh — design tokens ============ */
+:root {
+  --bg: #ffffff;
+  --bg-2: #f3f7ff;
+  --surface: #ffffff;
+  --surface-2: #f6f9ff;
+  --line: rgba(60, 131, 246, .14);
+  --line-strong: rgba(60, 131, 246, .28);
+  --text: #0e1a33;
+  --muted: #55627d;
+  --blue: #3C83F6;
+  --blue-d: #1d5fd4;
+  --blue-soft: #eaf2ff;
+  --grad: linear-gradient(135deg, #3C83F6, #2a6ee4);
+  --radius: 18px;
+  --radius-sm: 12px;
+  --shadow: 0 30px 70px -30px rgba(60, 131, 246, .45);
+  --font-head: "Sora", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --header-h: 72px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 12px + env(safe-area-inset-top, 0px)); -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 16px/1.65 var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+img { max-width: 100%; height: auto; display: block; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; cursor: pointer; }
+h1, h2, h3 { font-family: var(--font-head); line-height: 1.15; margin: 0; letter-spacing: -.02em; }
+p { margin: 0; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+:focus-visible { outline: 2px solid var(--blue-d); outline-offset: 3px; border-radius: 6px; }
+
+.wrap { width: min(1180px, 100%); margin-inline: auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+.skip { position: absolute; left: -999px; top: 8px; background: #fff; color: #000; padding: 8px 14px; border-radius: 8px; z-index: 200; }
+.skip:focus { left: 12px; }
+.ico { width: 1.15em; height: 1.15em; flex: none; }
+.grad { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* ============ Buttons ============ */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  padding: 14px 26px; border-radius: 999px; border: 1px solid transparent;
+  font-weight: 600; font-size: .98rem; transition: transform .2s ease, box-shadow .2s ease, background .2s ease, border-color .2s ease;
+}
+.btn-primary { background: var(--grad); color: #fff; box-shadow: 0 10px 30px -10px rgba(60,131,246,.7); }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 16px 36px -10px rgba(60,131,246,.85); }
+.btn-ghost { background: #fff; border-color: var(--line-strong); color: var(--text); }
+.btn-ghost:hover { background: var(--blue-soft); border-color: var(--blue); transform: translateY(-2px); }
+.btn-sm { padding: 10px 20px; font-size: .9rem; }
+.btn-block { width: 100%; }
+.link { background: none; border: 0; padding: 0; display: inline-flex; align-items: center; gap: 6px; color: var(--blue-d); font-weight: 600; font-size: .92rem; }
+.link:hover { color: var(--text); }
+.link .ico { transition: transform .2s; }
+.link:hover .ico { transform: translateX(3px); }
+
+/* ============ Header ============ */
+.site-header {
+  position: fixed; top: env(safe-area-inset-top, 0px); left: 0; right: 0; height: var(--header-h); z-index: 100;
+  transition: background .3s ease, border-color .3s ease, backdrop-filter .3s ease;
+  border-bottom: 1px solid transparent;
+}
+.site-header.scrolled { background: rgba(255, 255, 255, .86); backdrop-filter: blur(16px) saturate(140%); -webkit-backdrop-filter: blur(16px) saturate(140%); border-color: var(--line); }
+.nav { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; font: 700 1.2rem var(--font-head); letter-spacing: -.02em; }
+.brand b { font-weight: 700; color: var(--blue-d); }
+.brand-mark { width: 34px; height: 34px; }
+.nav-links { display: flex; gap: 4px; }
+.nav-links a { padding: 8px 14px; border-radius: 999px; color: var(--muted); font-size: .93rem; font-weight: 500; transition: color .2s, background .2s; }
+.nav-links a:hover, .nav-links a.active { color: var(--blue-d); background: var(--blue-soft); }
+.nav-cta { display: flex; align-items: center; gap: 12px; }
+.menu-btn { display: none; width: 42px; height: 42px; border-radius: 12px; border: 1px solid var(--line-strong); background: #fff; position: relative; }
+.menu-btn span { position: absolute; left: 11px; right: 11px; height: 2px; background: var(--text); border-radius: 2px; transition: transform .25s, opacity .25s, top .25s; }
+.menu-btn span:nth-child(1) { top: 14px; } .menu-btn span:nth-child(2) { top: 20px; } .menu-btn span:nth-child(3) { top: 26px; }
+.menu-btn[aria-expanded="true"] span:nth-child(1) { top: 20px; transform: rotate(45deg); }
+.menu-btn[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.menu-btn[aria-expanded="true"] span:nth-child(3) { top: 20px; transform: rotate(-45deg); }
+
+/* ============ Hero ============ */
+.hero { position: relative; padding: calc(var(--header-h) + 64px) 0 90px; overflow: hidden; }
+.hero::before {
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 30%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 30%, transparent 75%);
+  opacity: .55;
+}
+.hero-glow { position: absolute; width: 780px; height: 780px; right: -220px; top: -200px; border-radius: 50%; background: radial-gradient(circle, rgba(60,131,246,.26), transparent 65%); filter: blur(30px); z-index: 0; animation: drift 14s ease-in-out infinite alternate; }
+@keyframes drift { to { transform: translate(-60px, 50px) scale(1.08); } }
+.hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 56px; align-items: center; }
+.pill { display: inline-flex; align-items: center; gap: 10px; padding: 7px 16px; border-radius: 999px; border: 1px solid rgba(60,131,246,.35); background: var(--blue-soft); color: var(--blue-d); font-size: .85rem; font-weight: 500; }
+.pill-sm { font-size: .78rem; padding: 5px 12px; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--blue-d); box-shadow: 0 0 0 0 rgba(60,131,246,.6); animation: pulse 2s infinite; }
+@keyframes pulse { 70% { box-shadow: 0 0 0 10px rgba(60,131,246,0); } 100% { box-shadow: 0 0 0 0 rgba(60,131,246,0); } }
+.hero h1 { font-size: clamp(2.3rem, 5.2vw, 4.1rem); font-weight: 800; margin: 22px 0 20px; }
+.lead { font-size: clamp(1.02rem, 1.4vw, 1.18rem); color: var(--muted); max-width: 54ch; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 32px; }
+.hero-actions.center { justify-content: center; }
+.hero-points { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 28px; color: var(--muted); font-size: .92rem; }
+.hero-points li { display: inline-flex; align-items: center; gap: 6px; }
+.hero-points .ico { color: var(--blue-d); }
+.hero-visual { position: relative; }
+.float-card { position: absolute; display: flex; align-items: center; gap: 10px; padding: 10px 16px; border-radius: 14px; background: rgba(255, 255, 255, .92); backdrop-filter: blur(10px); border: 1px solid var(--line-strong); font-weight: 600; font-size: .9rem; box-shadow: 0 18px 36px -20px rgba(14,26,51,.35); }
+.float-card .ico { color: var(--blue-d); }
+.fc-1 { left: -22px; bottom: 14%; animation: float 6s ease-in-out infinite; }
+.fc-2 { right: -14px; top: 10%; animation: float 7s ease-in-out -2s infinite; }
+@keyframes float { 50% { transform: translateY(-12px); } }
+
+/* ============ Browser frame ============ */
+.frame { margin: 0; border-radius: 16px; overflow: hidden; background: #fff; border: 1px solid var(--line-strong); box-shadow: var(--shadow); }
+.frame-bar { display: flex; gap: 7px; align-items: center; padding: 11px 14px; background: #eef3fc; border-bottom: 1px solid var(--line); }
+.frame-bar i { width: 10px; height: 10px; border-radius: 50%; background: #c5d0e4; }
+.frame-bar i:nth-child(1) { background: #ff5f57; } .frame-bar i:nth-child(2) { background: #febc2e; } .frame-bar i:nth-child(3) { background: #28c840; }
+.frame img { width: 100%; }
+.frame-hero { transform: perspective(1400px) rotateY(-6deg) rotateX(2deg); transition: transform .5s ease; }
+.hero-visual:hover .frame-hero { transform: perspective(1400px) rotateY(0) rotateX(0); }
+.frame-wide { margin-top: 56px; }
+.frame-wide figcaption { padding: 14px 20px; background: #eef3fc; color: var(--muted); font-size: .9rem; border-top: 1px solid var(--line); }
+
+/* ============ Sections ============ */
+.section { padding: 100px 0; position: relative; }
+.section-alt { background: linear-gradient(180deg, var(--bg-2), var(--bg)); border-block: 1px solid var(--line); }
+.section-head { max-width: 760px; margin: 0 auto 56px; text-align: center; }
+.eyebrow { display: inline-block; font: 600 .8rem var(--font-body); letter-spacing: .16em; text-transform: uppercase; color: var(--blue-d); margin-bottom: 14px; }
+.section-head h2, .cta h2 { font-size: clamp(1.8rem, 3.6vw, 2.8rem); font-weight: 700; }
+.section-head p { margin-top: 16px; color: var(--muted); font-size: 1.05rem; }
+
+.card, .pillar, .module, .step, .plan, .mobile-card, .stat {
+  background: linear-gradient(180deg, var(--surface-2), var(--surface));
+  border: 1px solid var(--line); border-radius: var(--radius);
+  transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease;
+}
+.card:hover, .pillar:hover, .module:hover, .step:hover { transform: translateY(-4px); border-color: rgba(60,131,246,.4); box-shadow: 0 24px 50px -28px rgba(60,131,246,.55); }
+.icon { display: inline-grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; background: rgba(60,131,246,.14); color: var(--blue-d); margin-bottom: 18px; border: 1px solid rgba(60,131,246,.25); }
+.icon svg { width: 24px; height: 24px; }
+h3 { font-size: 1.15rem; font-weight: 700; }
+.card p, .pillar p, .module p, .step p { color: var(--muted); font-size: .96rem; margin-top: 10px; }
+
+/* Overview */
+.overview-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 24px; }
+.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; background: none; border: 0; }
+.stat { padding: 26px 22px; }
+.stat b { display: block; font: 800 2.3rem var(--font-head); background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; letter-spacing: -.03em; }
+.stat span { color: var(--muted); font-size: .92rem; }
+.overview-cards { display: grid; gap: 16px; }
+.card { padding: 28px; }
+
+/* Features */
+.pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 20px; }
+.pillar { padding: 28px; }
+.modules { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.module { padding: 26px; display: flex; flex-direction: column; }
+.module p { flex: 1; }
+.module-links { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); }
+.module-links a.link:not(:first-child), .module-links .link + .link { color: var(--muted); font-weight: 500; }
+.module-links .link + .link:hover { color: var(--blue-d); }
+
+/* How it works */
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; counter-reset: s; position: relative; }
+.step { padding: 28px 24px; }
+.step-n { display: inline-block; font: 800 2.6rem var(--font-head); background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; line-height: 1; margin-bottom: 18px; opacity: .95; }
+.steps-note { text-align: center; margin-top: 36px; color: var(--muted); }
+.steps-note .link { margin-left: 6px; }
+
+/* Showcase */
+.tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 36px; }
+.tabs button { padding: 9px 18px; border-radius: 999px; border: 1px solid var(--line-strong); background: #fff; color: var(--muted); font-size: .9rem; font-weight: 500; transition: all .2s; }
+.tabs button:hover { color: var(--blue-d); border-color: var(--blue); }
+.tabs button[aria-selected="true"] { background: var(--grad); border-color: transparent; color: #fff; box-shadow: 0 8px 24px -10px rgba(60,131,246,.8); }
+.showcase { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.6fr); gap: 36px; align-items: center; }
+.showcase-info h3 { font-size: 1.6rem; }
+.showcase-info > p { color: var(--muted); margin: 12px 0 20px; }
+.showcase.swap .frame-showcase, .showcase.swap .showcase-info { animation: fadeUp .45s ease both; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+.checks li { position: relative; padding-left: 28px; color: var(--muted); font-size: .94rem; margin-bottom: 9px; }
+.checks li::before { content: ""; position: absolute; left: 0; top: .42em; width: 16px; height: 16px; border-radius: 50%; background: rgba(60,131,246,.18) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%233C83F6' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/11px no-repeat; }
+
+/* Benefits */
+.benefits-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 32px; align-items: start; }
+.benefit-list { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.benefit { display: flex; gap: 14px; padding: 22px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); }
+.benefit .ico { color: var(--blue-d); width: 24px; height: 24px; margin-top: 2px; }
+.benefit p { color: var(--muted); font-size: .92rem; margin-top: 6px; }
+.mobile-card { padding: 28px; position: sticky; top: calc(var(--header-h) + 20px); }
+.mobile-card h3 { font-size: 1.4rem; margin: 14px 0 8px; }
+.mobile-card > p { color: var(--muted); font-size: .96rem; margin-bottom: 22px; }
+.frame-mini { box-shadow: 0 20px 50px -25px rgba(60,131,246,.5); }
+
+/* Pricing */
+.plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; align-items: stretch; }
+.plan { padding: 34px 30px; display: flex; flex-direction: column; position: relative; }
+.plan:hover { transform: translateY(-6px); }
+.plan-featured { border-color: rgba(60,131,246,.6); background: linear-gradient(180deg, var(--blue-soft), #fff); box-shadow: var(--shadow); }
+.badge { position: absolute; top: -13px; left: 30px; padding: 4px 14px; border-radius: 999px; color: #fff; background: var(--grad); font-size: .75rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.price { margin: 18px 0 12px; display: flex; align-items: baseline; gap: 8px; }
+.price b { font: 800 2.5rem var(--font-head); letter-spacing: -.03em; }
+.price span { color: var(--muted); font-size: .95rem; }
+.plan-desc { color: var(--muted); font-size: .95rem; padding-bottom: 22px; margin-bottom: 22px; border-bottom: 1px solid var(--line); }
+.plan .checks { flex: 1; margin-bottom: 26px; }
+
+/* CTA */
+.cta { padding-top: 60px; }
+.cta-card { position: relative; overflow: hidden; text-align: center; padding: clamp(44px, 7vw, 88px) 24px; border-radius: 28px; border: 1px solid rgba(60,131,246,.35); background: linear-gradient(150deg, #3C83F6, #2461d3); color: #fff; }
+.cta-glow { position: absolute; width: 520px; height: 520px; left: 50%; top: -260px; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,.28), transparent 65%); filter: blur(20px); pointer-events: none; }
+.cta-card > *:not(.cta-glow) { position: relative; }
+.cta-card p { max-width: 560px; margin: 16px auto 0; color: rgba(255,255,255,.9); font-size: 1.05rem; }
+.cta-mail { margin-top: 26px !important; font-size: 1.05rem; }
+.cta-mail a { color: #fff; border-bottom: 1px solid rgba(255,255,255,.7); padding-bottom: 2px; }
+
+.cta-card h2 { color: #fff; }
+.cta-card .btn-primary { background: #fff; color: var(--blue-d); box-shadow: 0 12px 30px -12px rgba(8,30,80,.5); }
+.cta-card .btn-ghost { background: transparent; color: #fff; border-color: rgba(255,255,255,.55); }
+.cta-card .btn-ghost:hover { background: rgba(255,255,255,.14); border-color: #fff; }
+.cta-card :focus-visible { outline-color: #fff; }
+
+/* Footer */
+.site-footer { border-top: 1px solid var(--line); padding: 56px 0 28px; background: var(--bg-2); }
+.foot { display: flex; justify-content: space-between; gap: 40px; flex-wrap: wrap; }
+.foot-text { color: var(--muted); max-width: 46ch; margin-top: 16px; font-size: .94rem; }
+.foot-nav { display: flex; flex-wrap: wrap; gap: 8px 22px; align-content: flex-start; color: var(--muted); font-size: .94rem; }
+.foot-nav a:hover { color: var(--blue-d); }
+.foot-bottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-top: 40px; padding-top: 22px; border-top: 1px solid var(--line); color: var(--muted); font-size: .86rem; }
+
+/* Registration dialog */
+dialog { width: min(520px, calc(100% - 24px)); max-height: calc(100dvh - 24px); padding: 0; border: 0; border-radius: 22px; background: #fff; color: var(--text); box-shadow: 0 40px 100px -24px rgba(14,26,51,.55); overflow: auto; overscroll-behavior: contain; }
+dialog::backdrop { background: rgba(14, 26, 51, .55); backdrop-filter: blur(5px); }
+dialog[open] { animation: pop .3s ease both; }
+@keyframes pop { from { opacity: 0; transform: translateY(16px) scale(.98); } }
+.reg-head { position: relative; padding: 28px 28px 24px; color: #fff; background: linear-gradient(140deg, #3C83F6, #2461d3); }
+.reg-head::after { content: ""; position: absolute; right: -50px; top: -70px; width: 200px; height: 200px; border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,.25), transparent 70%); pointer-events: none; }
+.reg-head h2 { font-size: 1.5rem; position: relative; }
+.reg-sub { color: rgba(255,255,255,.9); margin-top: 6px; font-size: .94rem; position: relative; max-width: 36ch; }
+.reg-close { position: absolute; top: 14px; right: 14px; margin: 0; z-index: 1; }
+.reg-close button { width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(255,255,255,.45); background: rgba(255,255,255,.12); color: #fff; font-size: 1.4rem; line-height: 1; }
+.reg-close button:hover { background: rgba(255,255,255,.28); }
+.reg-close button:focus-visible, .reg-head :focus-visible { outline-color: #fff; }
+.reg-body { padding: 24px 28px 28px; }
+#reg-form { display: grid; gap: 16px; }
+.f-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+.field { display: grid; gap: 6px; min-width: 0; }
+.field > label, .field > .lbl { font-size: .82rem; font-weight: 600; color: var(--text); letter-spacing: .01em; }
+.field .req { color: var(--blue); }
+.field .opt { color: var(--muted); font-weight: 500; }
+.input { position: relative; }
+.input svg { position: absolute; left: 14px; top: 50%; width: 18px; height: 18px; transform: translateY(-50%); color: #8ea3c7; pointer-events: none; transition: color .2s; }
+.input input { width: 100%; padding: 13px 14px 13px 42px; border-radius: 12px; border: 1.5px solid #d6e2f7; background: #f8fbff; color: var(--text); font: inherit; font-size: .96rem; transition: border-color .2s, box-shadow .2s, background .2s; }
+.input input::placeholder { color: #9aaac6; }
+.input input:hover { border-color: #aac6f6; }
+.input input:focus { outline: none; border-color: var(--blue); background: #fff; box-shadow: 0 0 0 4px rgba(60,131,246,.16); }
+.input:focus-within svg { color: var(--blue); }
+.input input.invalid { border-color: #e5484d; background: #fff8f8; }
+.input input.invalid:focus { box-shadow: 0 0 0 4px rgba(229,72,77,.14); }
+.f-err { min-height: 0; font-size: .8rem; color: #c6282d; }
+.f-err:empty { display: none; }
+.plans-pick { display: grid; gap: 10px; border: 0; padding: 0; margin: 0; min-width: 0; }
+.plans-pick legend { padding: 0; margin-bottom: 8px; font-size: .82rem; font-weight: 600; }
+.pick { position: relative; display: block; }
+.pick input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.pick span.card-pick { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; border: 1.5px solid #d6e2f7; background: #f8fbff; transition: border-color .2s, background .2s, box-shadow .2s; }
+.pick .radio { flex: none; width: 20px; height: 20px; border-radius: 50%; border: 2px solid #aac0e6; background: #fff; transition: all .2s; }
+.pick .p-name { font-weight: 600; font-size: .95rem; }
+.pick .p-meta { margin-left: auto; text-align: right; font-size: .82rem; color: var(--muted); white-space: nowrap; }
+.pick .p-meta b { display: block; color: var(--text); font-size: .95rem; }
+.pick:hover span.card-pick { border-color: #aac6f6; }
+.pick input:checked + span.card-pick { border-color: var(--blue); background: var(--blue-soft); box-shadow: 0 0 0 3px rgba(60,131,246,.14); }
+.pick input:checked + span.card-pick .radio { border-color: var(--blue); background: radial-gradient(circle, var(--blue) 0 4px, #fff 5px); }
+.pick input:focus-visible + span.card-pick { outline: 2px solid var(--blue); outline-offset: 2px; }
+.plans-pick.invalid .card-pick { border-color: #e5484d; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.form-msg { min-height: 0; font-size: .88rem; color: #c6282d; }
+.form-msg:empty { display: none; }
+.form-msg.ok { color: #0f7a3d; }
+.fine { font-size: .78rem; color: var(--muted); text-align: center; }
+.btn[disabled] { opacity: .7; cursor: progress; transform: none; }
+.spin { width: 16px; height: 16px; border-radius: 50%; border: 2px solid rgba(255,255,255,.5); border-top-color: #fff; animation: spin .7s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.reg-done { display: grid; gap: 14px; text-align: center; justify-items: center; padding: 12px 0 4px; }
+.reg-done .tick { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; background: var(--blue-soft); color: var(--blue); border: 1px solid var(--line-strong); }
+.reg-done .tick svg { width: 30px; height: 30px; }
+.reg-done h3 { font-size: 1.3rem; }
+.reg-done p { color: var(--muted); font-size: .95rem; max-width: 38ch; }
+.reg-done .sum { width: 100%; text-align: left; font-size: .88rem; background: #f8fbff; border: 1px solid #d6e2f7; border-radius: 12px; padding: 12px 14px; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--text); }
+.reg-done .copy-row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.reg-done .copy-row button { padding: 8px 16px; border-radius: 999px; border: 1px solid var(--line-strong); background: #fff; font-size: .85rem; font-weight: 600; }
+@media (max-width: 480px) { .f-row { grid-template-columns: 1fr; } .reg-head { padding: 24px 20px 20px; } .reg-body { padding: 20px; } .pick .p-meta { white-space: normal; } }
+
+/* Reveal animation */
+.reveal { opacity: 0; transform: translateY(26px); transition: opacity .7s ease, transform .7s cubic-bezier(.2, .7, .2, 1); transition-delay: var(--d, 0ms); }
+.reveal.in { opacity: 1; transform: none; }
+.frame-hero.reveal, .hero-visual.reveal { transition-property: opacity, transform; }
+.no-js .reveal { opacity: 1; transform: none; }
+
+/* ============ Responsive ============ */
+@media (max-width: 1020px) {
+  .hero-grid, .overview-grid, .showcase, .benefits-grid { grid-template-columns: 1fr; }
+  .hero { padding-top: calc(var(--header-h) + 40px); }
+  .hero-copy { text-align: center; }
+  .lead { margin-inline: auto; }
+  .hero-actions, .hero-points { justify-content: center; }
+  .frame-hero { transform: none; }
+  .fc-1 { left: 8px; } .fc-2 { right: 8px; }
+  .modules, .pillars { grid-template-columns: repeat(2, 1fr); }
+  .steps { grid-template-columns: repeat(2, 1fr); }
+  .plans { grid-template-columns: 1fr; max-width: 520px; margin-inline: auto; }
+  .mobile-card { position: static; }
+  .showcase-info { text-align: center; }
+  .showcase-info .checks { display: inline-block; text-align: left; }
+}
+@media (max-width: 860px) {
+  .menu-btn { display: block; }
+  .nav-links {
+    position: fixed; top: calc(var(--header-h) + env(safe-area-inset-top, 0px)); left: 0; right: 0; flex-direction: column; gap: 2px; padding: 14px 20px 22px;
+    background: rgba(255, 255, 255, .98); backdrop-filter: blur(16px); border-bottom: 1px solid var(--line);
+    transform: translateY(-12px); opacity: 0; pointer-events: none; visibility: hidden; transition: opacity .25s, transform .25s, visibility .25s;
+  }
+  .nav-links.open { transform: none; opacity: 1; pointer-events: auto; visibility: visible; }
+  .nav-links a { padding: 14px 16px; font-size: 1.02rem; }
+}
+@media (max-width: 640px) {
+  .section { padding: 72px 0; }
+  .modules, .pillars, .steps, .benefit-list, .stats { grid-template-columns: 1fr; }
+  .stats { grid-template-columns: 1fr 1fr; }
+  .float-card { display: none; }
+  .tabs { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; padding-bottom: 8px; margin-inline: -20px; padding-inline: 20px; scrollbar-width: none; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tabs button { white-space: nowrap; }
+  .btn { padding: 13px 22px; }
+  .hero-actions .btn { flex: 1 1 100%; }
+  .nav-cta .btn-sm { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  .reveal { opacity: 1; transform: none; }
+}
+
+/* stat tiles: center content when the grid stretches them */
+.stat { display: flex; flex-direction: column; justify-content: center; }
+
+/* 10 modules: let the last one span the row so the grid ends cleanly */
+@media (min-width: 1021px) {
+  .module:last-child { grid-column: 1 / -1; }
+  .module:last-child p { max-width: 70ch; }
+}
+
+:root { color-scheme: light; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 110; background: var(--bg); }
+.wrap .wrap { padding-inline: 0; }
+.skip { z-index: 200; }
+
+
+
+</style>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#3C83F6"/><stop offset="1" stop-color="#2a6ee4"/>
+      </linearGradient>
+      <symbol id="logo" viewBox="0 0 32 32">
+        <path d="M16 3l11 6.5v13L16 29 5 22.5v-13z" fill="none" stroke="url(#lg)" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M16 9l6 3.5v7L16 23l-6-3.5v-7z" fill="none" stroke="url(#lg)" stroke-width="2" stroke-linejoin="round"/>
+        <circle cx="16" cy="16" r="2" fill="url(#lg)"/>
+      </symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="14" y="3" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="3" y="14" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="14" y="14" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+      <symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2l2.2 11h10.6L20 7H6.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="19.5" r="1.4" fill="currentColor"/><circle cx="17" cy="19.5" r="1.4" fill="currentColor"/></symbol>
+      <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M16 5.2a3.2 3.2 0 010 5.8M18 14.8c1.8.7 3 2.4 3 5.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+      <symbol id="i-page" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 9h18M8 14h8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+      <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3L5 13.5h6L10 21l8-10.5h-6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+      <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+      <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18a4.5 4.5 0 01-.6-8.96A6 6 0 0118 10.5 3.75 3.75 0 0117.25 18z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 7l8.5 6 8.5-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+      <symbol id="i-cap" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M6 11.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+      <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+      <symbol id="i-brush" viewBox="0 0 24 24"><path d="M4 20c3 0 5-1 5-3.5 0-2-1.5-3-3-3S3 15 3 17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M9 14.5L19.5 4a1.8 1.8 0 012.5 2.5L11.5 17z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+      <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="7.5" cy="8.5" r="1.3" fill="currentColor"/></symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    </defs>
+  </svg>
+
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <div class="wrap nav">
+      <a class="brand" href="#home" aria-label="Chakravyuh home">
+        <svg class="brand-mark" aria-hidden="true"><use href="#logo"/></svg>
+        <span>Chakra<b>vyuh</b></span>
+      </a>
+      <nav id="primary-nav" class="nav-links" aria-label="Primary">
+        <a href="#overview">Overview</a>
+        <a href="#features">Features</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="#showcase">Showcase</a>
+        <a href="#benefits">Benefits</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="nav-cta">
+        <button class="btn btn-primary btn-sm" type="button" data-open-register>Get started</button>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="wrap hero-grid">
+        <div class="hero-copy reveal">
+          <span class="pill"><i class="dot"></i> 10X Your Sales &amp; Marketing</span>
+          <h1>One Platform. Total Control. <span class="grad">Infinite Growth.</span></h1>
+          <p class="lead">The all-in-one business platform that replaces 20+ tools — built to run your marketing, sales, and operations from one dashboard.</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" type="button" data-open-register>Get Started Now <svg class="ico"><use href="#i-arrow"/></svg></button>
+            <a class="btn btn-ghost" href="#showcase">See the product</a>
+          </div>
+          <ul class="hero-points">
+            <li><svg class="ico"><use href="#i-check"/></svg> One login</li>
+            <li><svg class="ico"><use href="#i-check"/></svg> One dashboard</li>
+            <li><svg class="ico"><use href="#i-check"/></svg> One bill</li>
+          </ul>
+        </div>
+        <div class="hero-visual reveal" data-delay="120">
+          <div class="frame frame-hero">
+            <div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+            <img src="assets/screens/dashboard.webp" width="1600" height="759" alt="Chakravyuh Overview dashboard showing a CEO intelligence view with KPIs for ad spend, leads, sales, calls and bookings" fetchpriority="high" decoding="async">
+          </div>
+          <div class="float-card fc-1" aria-hidden="true"><svg class="ico"><use href="#i-bolt"/></svg><span>27+ tools</span></div>
+          <div class="float-card fc-2" aria-hidden="true"><svg class="ico"><use href="#i-chat"/></svg><span>WhatsApp first</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUCT OVERVIEW -->
+    <section class="section" id="overview">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">About Chakravyuh</span>
+          <h2>Powerful and easy-to-use all-in-one marketing &amp; sales platform</h2>
+          <p>There are hundreds of business tools in the market today. But most leave you juggling logins, leaking data, and bleeding money. Chakravyuh is built differently — one platform, one login, one bill — designed for businesses that want to grow, not manage software.</p>
+        </div>
+
+        <div class="overview-grid">
+          <div class="stats reveal">
+            <div class="stat"><b data-count="27" data-suffix="+">27+</b><span>AI-powered tools</span></div>
+            <div class="stat"><b data-count="20" data-suffix="+">20+</b><span>Tools replaced</span></div>
+            <div class="stat"><b data-count="10000" data-suffix="+">10,000+</b><span>Entrepreneurs, coaches, agencies &amp; growing teams</span></div>
+            <div class="stat"><b>1</b><span>Login, dashboard &amp; bill</span></div>
+          </div>
+          <div class="overview-cards">
+            <article class="card reveal">
+              <span class="icon"><svg><use href="#i-users"/></svg></span>
+              <h3>Easy Collaboration</h3>
+              <p>Your entire team — sales, marketing, support — working from a single dashboard. No more “wait, which tool is that on?” conversations. Everyone sees the same data, in real time.</p>
+            </article>
+            <article class="card reveal" data-delay="100">
+              <span class="icon"><svg><use href="#i-spark"/></svg></span>
+              <h3>Innovative Solutions</h3>
+              <p>Every feature inside Chakravyuh is built around how businesses actually work today. WhatsApp first. AI baked in. Mobile-ready. Built for India, made for the world.</p>
+            </article>
+          </div>
+        </div>
+
+        <figure class="frame frame-wide reveal">
+          <div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+          <img src="assets/screens/lead-generation.webp" width="1600" height="759" loading="lazy" decoding="async" alt="Lead Generation hub listing Ecom, Sites, Chat Widget, Forms, Ad Launcher, AI Social, Vibe Prospecting and URLs">
+          <figcaption>Lead Generation: storefronts, funnels, chat widgets, forms, ads, social and short links under one roof.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="section section-alt" id="features">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">Our Features</span>
+          <h2>We provide the best quality</h2>
+          <p>Every plan includes access to all 27+ tools. Here is what powers the platform.</p>
+        </div>
+
+        <div class="pillars">
+          <article class="pillar reveal">
+            <span class="icon"><svg><use href="#i-spark"/></svg></span>
+            <h3>Innovative Solutions</h3>
+            <p>Every tool is built fresh — not stitched together from acquisitions or outdated tech. A system that feels modern, fast, and intelligent.</p>
+          </article>
+          <article class="pillar reveal" data-delay="80">
+            <span class="icon"><svg><use href="#i-brush"/></svg></span>
+            <h3>Customization Option</h3>
+            <p>White-label the dashboard, customize workflows, brand every touchpoint — it’s your platform, not ours.</p>
+          </article>
+          <article class="pillar reveal" data-delay="160">
+            <span class="icon"><svg><use href="#i-tag"/></svg></span>
+            <h3>Subscription Plans</h3>
+            <p>Simple, transparent pricing. One plan unlocks everything — no “this feature costs extra,” no per-seat trickery.</p>
+          </article>
+        </div>
+
+        <div class="modules">
+          <article class="module reveal">
+            <span class="icon"><svg><use href="#i-grid"/></svg></span>
+            <h3>Agency Dashboard</h3>
+            <p>A command center for agencies and consultants managing multiple clients: lead generation, campaign performance, task progress and revenue on a single screen.</p>
+            <div class="module-links"><button type="button" class="link" data-show="dashboard">See it <svg class="ico"><use href="#i-arrow"/></svg></button><a class="link" href="#contact">Book a call</a></div>
+          </article>
+          <article class="module reveal" data-delay="60">
+            <span class="icon"><svg><use href="#i-cart"/></svg></span>
+            <h3>Shop Builder</h3>
+            <p>Drag-and-drop store creation with customizable templates and integrated checkout flows to launch your online store in minutes — not weeks.</p>
+            <div class="module-links"><button type="button" class="link" data-show="lead-generation">See it <svg class="ico"><use href="#i-arrow"/></svg></button><a class="link" href="#contact">Book a call</a></div>
+          </article>
+          <article class="module reveal" data-delay="120">
+            <span class="icon"><svg><use href="#i-users"/></svg></span>
+            <h3>CRM</h3>
+            <p>Centralizes every interaction — calls, emails, WhatsApp, social DMs — with analytics on your sales pipeline, conversion rates and team performance.</p>
+            <div class="module-links"><button type="button" class="link" data-show="crm-pipeline">See it <svg class="ico"><use href="#i-arrow"/></svg></button><a class="link" href="#contact">Book a call</a></div>
+          </article>
+          <article class="module reveal">
+            <span class="icon"><svg><use href="#i-page"/></svg></span>
+            <h3>Landing Page Builder</h3>
+            <p>Customizable templates and drag-and-drop editing for high-converting landing pages — no designer or developer required. Every template is built to capture leads.</p>
+            <div class="module-links"><button type="button" class="link" data-show="sites">See it <svg class="ico"><use href="#i-arrow"/></svg></button><a class="link" href="#contact">Book a call</a></div>
+          </article>
+          <article class="module reveal" data-delay="60">
+            <span class="icon"><svg><use href="#i-bolt"/></svg></span>
+            <h3>Automation Workflow</h3>
+            <p>Handles repetitive tasks — follow-ups, lead nurturing, customer responses — and consolidates Email, WhatsApp and SMS in one workflow with consistent messaging.</p>
+            <div class="module-links"><button type="button" class="link" data-show="automation">See it <svg class="ico"><use href="#i-arrow"/></svg></button><a class="link" href="#contact">Book a call</a></div>
+          </article>
+          <article class="module reveal" data-delay="120">
+            <span class="icon"><svg><use href="#i-chat"/></svg></span>
+            <h3>WhatsApp Sender</h3>
+            <p>Automates bulk message delivery, campaigns, broadcasts and follow-ups, so your team skips the manual texting and focuses on strategic work.</p>
+            <div class="module-links"><a class="link" href="#contact">Book a call <svg class="ico"><use href="#i-arrow"/></svg></a></div>
+          </article>
+          <article class="module reveal">
+            <span class="icon"><svg><use href="#i-cloud"/></svg></span>
+            <h3>WhatsApp Cloud API</h3>
+            <p>Scale to thousands of users without compromising speed, reliability or compliance. Automated interactions, real-time updates and personalized engagement where your customers already are.</p>
+            <div class="module-links"><button type="button" class="link" data-show="whatsapp-api">See it <svg class="ico"><use href="#i-arrow"/></svg></button><a class="link" href="#contact">Book a call</a></div>
+          </article>
+          <article class="module reveal" data-delay="60">
+            <span class="icon"><svg><use href="#i-mail"/></svg></span>
+            <h3>Email Marketing</h3>
+            <p>Targeted segments, behavior-triggered sequences, automated nurture flows and broadcast campaigns that turn cold subscribers into paying customers.</p>
+            <div class="module-links"><button type="button" class="link" data-show="automation">See it <svg class="ico"><use href="#i-arrow"/></svg></button><a class="link" href="#contact">Book a call</a></div>
+          </article>
+          <article class="module reveal" data-delay="120">
+            <span class="icon"><svg><use href="#i-cap"/></svg></span>
+            <h3>LMS</h3>
+            <p>A centralized learning hub for courses and training programs. Track student progress, monitor completion rates, manage certifications and run your learning business from one dashboard.</p>
+            <div class="module-links"><a class="link" href="#contact">Book a call <svg class="ico"><use href="#i-arrow"/></svg></a></div>
+          </article>
+          <article class="module reveal">
+            <span class="icon"><svg><use href="#i-globe"/></svg></span>
+            <h3>White Label Domain</h3>
+            <p>Keep branding consistent by using your own domain on top of Chakravyuh’s technology — a cost-effective alternative to building your own platform from scratch.</p>
+            <div class="module-links"><button type="button" class="link" data-show="settings">See it <svg class="ico"><use href="#i-arrow"/></svg></button><a class="link" href="#contact">Book a call</a></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="section" id="how-it-works">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">How it works</span>
+          <h2>Work smarter with easy access for users</h2>
+        </div>
+        <ol class="steps">
+          <li class="step reveal">
+            <span class="step-n">01</span>
+            <h3>Create account</h3>
+            <p>Sign up in under 60 seconds. No credit card required. Instant access to your full Chakravyuh dashboard — every feature, every tool, day one.</p>
+          </li>
+          <li class="step reveal" data-delay="80">
+            <span class="step-n">02</span>
+            <h3>Install tracking</h3>
+            <p>Connect your website, social channels, and ad platforms with one-click integrations. Start capturing leads and behavioral data from the very first visitor.</p>
+          </li>
+          <li class="step reveal" data-delay="160">
+            <span class="step-n">03</span>
+            <h3>Track analytics</h3>
+            <p>See everything in one place — leads, sales, conversions, customer journeys. Real-time dashboards that show what’s working, and what’s not.</p>
+          </li>
+          <li class="step reveal" data-delay="240">
+            <span class="step-n">04</span>
+            <h3>Integrate</h3>
+            <p>Plug in your existing tools, payment gateways, and communication channels. Build automated workflows that run your business 24/7.</p>
+          </li>
+        </ol>
+        <p class="steps-note reveal">New accounts get a guided <em>Get Started</em> checklist inside the dashboard.
+          <button type="button" class="link" data-show="get-started">See it <svg class="ico"><use href="#i-arrow"/></svg></button></p>
+      </div>
+    </section>
+
+    <!-- PRODUCT SHOWCASE -->
+    <section class="section section-alt" id="showcase">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">Product showcase</span>
+          <h2>Take a look inside the platform</h2>
+          <p>Real screens from the Chakravyuh dashboard. Pick a module to explore.</p>
+        </div>
+
+        <div class="tabs reveal" role="tablist" aria-label="Product screens">
+          <button role="tab" id="tab-dashboard" aria-controls="panel" aria-selected="true" data-key="dashboard">Dashboard</button>
+          <button role="tab" id="tab-lead-generation" aria-controls="panel" aria-selected="false" tabindex="-1" data-key="lead-generation">Lead Generation</button>
+          <button role="tab" id="tab-sites" aria-controls="panel" aria-selected="false" tabindex="-1" data-key="sites">Sites</button>
+          <button role="tab" id="tab-crm-pipeline" aria-controls="panel" aria-selected="false" tabindex="-1" data-key="crm-pipeline">Lead Management</button>
+          <button role="tab" id="tab-automation" aria-controls="panel" aria-selected="false" tabindex="-1" data-key="automation">Lead Automation</button>
+          <button role="tab" id="tab-whatsapp-api" aria-controls="panel" aria-selected="false" tabindex="-1" data-key="whatsapp-api">WhatsApp API</button>
+          <button role="tab" id="tab-analytics" aria-controls="panel" aria-selected="false" tabindex="-1" data-key="analytics">Analytics</button>
+          <button role="tab" id="tab-settings" aria-controls="panel" aria-selected="false" tabindex="-1" data-key="settings">Settings</button>
+          <button role="tab" id="tab-vault" aria-controls="panel" aria-selected="false" tabindex="-1" data-key="vault">Vault</button>
+          <button role="tab" id="tab-get-started" aria-controls="panel" aria-selected="false" tabindex="-1" data-key="get-started">Get Started</button>
+        </div>
+
+        <div class="showcase reveal" id="panel" role="tabpanel" aria-labelledby="tab-dashboard">
+          <div class="showcase-info">
+            <h3 id="sc-title">Dashboard</h3>
+            <p id="sc-text"></p>
+            <ul id="sc-list" class="checks"></ul>
+          </div>
+          <div class="frame frame-showcase">
+            <div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+            <img id="sc-img" src="assets/screens/dashboard.webp" width="1600" height="759" loading="lazy" decoding="async" alt="">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BENEFITS -->
+    <section class="section" id="benefits">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">Benefits</span>
+          <h2>Built to help you grow, not manage software</h2>
+        </div>
+        <div class="benefits-grid">
+          <div class="benefit-list">
+            <article class="benefit reveal"><svg class="ico"><use href="#i-check"/></svg><div><h3>One login, one bill</h3><p>Replace 20+ separate tools with a single platform and stop leaking data and money across subscriptions.</p></div></article>
+            <article class="benefit reveal" data-delay="60"><svg class="ico"><use href="#i-check"/></svg><div><h3>Everything included</h3><p>One plan unlocks everything. No “this feature costs extra,” no per-seat trickery, no surprises.</p></div></article>
+            <article class="benefit reveal" data-delay="120"><svg class="ico"><use href="#i-check"/></svg><div><h3>WhatsApp first, AI baked in</h3><p>Features built around how businesses actually work today — and ready for mobile.</p></div></article>
+            <article class="benefit reveal" data-delay="180"><svg class="ico"><use href="#i-check"/></svg><div><h3>Your brand, your platform</h3><p>White-label the dashboard, customize workflows and brand every touchpoint.</p></div></article>
+            <article class="benefit reveal" data-delay="240"><svg class="ico"><use href="#i-check"/></svg><div><h3>One source of truth</h3><p>Sales, marketing and support see the same data in real time from a single dashboard.</p></div></article>
+            <article class="benefit reveal" data-delay="300"><svg class="ico"><use href="#i-check"/></svg><div><h3>Live in minutes</h3><p>Sign up in under 60 seconds with no credit card required.</p></div></article>
+          </div>
+          <aside class="mobile-card reveal" data-delay="120">
+            <span class="pill pill-sm"><i class="dot"></i> Run your business from anywhere</span>
+            <h3>Take Chakravyuh with you</h3>
+            <p>Stay on top of leads, conversations and approvals on the go with the mobile app for Android and iOS.</p>
+            <div class="frame frame-mini">
+              <div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+              <img src="assets/screens/get-started.webp" width="1600" height="759" loading="lazy" decoding="async" alt="Get Started page with the mobile app download banner and setup checklist">
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section class="section section-alt" id="pricing">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">Our pricing</span>
+          <h2>Choose the plan that suits you</h2>
+          <p>One platform, three plans. Every plan includes access to all 27+ tools — choose based on usage volume and team size.</p>
+        </div>
+        <div class="plans">
+          <article class="plan reveal">
+            <h3>Basic Plan</h3>
+            <p class="price"><b>₹11,799</b><span>/ 3 months</span></p>
+            <p class="plan-desc">Perfect for solopreneurs and freelancers getting started with a unified business platform.</p>
+            <ul class="checks">
+              <li>7 days free access</li>
+              <li>Maximum of 5 collaborators</li>
+              <li>Cloud backup 1GB</li>
+              <li>Maximum 50 tasks per week</li>
+              <li>100+ HTML UI elements</li>
+              <li>Updates for 1 year</li>
+            </ul>
+            <button class="btn btn-ghost btn-block" type="button" data-open-register data-plan="Basic Plan — ₹11,799 / 3 months">Get your free plan</button>
+          </article>
+          <article class="plan plan-featured reveal" data-delay="100">
+            <span class="badge">Popular</span>
+            <h3>Standard Plan</h3>
+            <p class="price"><b>₹28,320</b><span>/ 6 months</span></p>
+            <p class="plan-desc">Built for small businesses and growing teams ready to scale operations.</p>
+            <ul class="checks">
+              <li>7 days free access</li>
+              <li>Maximum of 5 collaborators</li>
+              <li>Cloud backup 5GB</li>
+              <li>Maximum 50 tasks per week</li>
+              <li>100+ HTML UI elements</li>
+              <li>Updates for 1 year</li>
+            </ul>
+            <button class="btn btn-primary btn-block" type="button" data-open-register data-plan="Standard Plan — ₹28,320 / 6 months">Get your free plan</button>
+          </article>
+          <article class="plan reveal" data-delay="200">
+            <h3>Pro Plan</h3>
+            <p class="price"><b>₹49,560</b><span>/ 1 year</span></p>
+            <p class="plan-desc">The full platform for a full year of growth.</p>
+            <ul class="checks">
+              <li>10 GB disk space</li>
+              <li>Maximum of 5 collaborators</li>
+              <li>Maximum 50 tasks per week</li>
+              <li>100+ HTML UI elements</li>
+              <li>Updates for 1 year</li>
+            </ul>
+            <button class="btn btn-ghost btn-block" type="button" data-open-register data-plan="Pro Plan — ₹49,560 / 1 year">Get your free plan</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA / CONTACT -->
+    <section class="section cta" id="contact">
+      <div class="wrap">
+        <div class="cta-card reveal">
+          <div class="cta-glow" aria-hidden="true"></div>
+          <span class="eyebrow">Contact</span>
+          <h2>Ready to get started?</h2>
+          <p>Talk to our team and discover exactly how Chakravyuh fits your business — no pressure, no fluff, just clarity.</p>
+          <div class="hero-actions center">
+            <button class="btn btn-primary" type="button" data-open-register>Get Started Now <svg class="ico"><use href="#i-arrow"/></svg></button>
+            <a class="btn btn-ghost" href="tel:+917798209777"><svg class="ico"><use href="#i-phone"/></svg> +91 7798209777</a>
+          </div>
+          <p class="cta-mail"><a href="mailto:connect@chakravyuh.ai">connect@chakravyuh.ai</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap foot">
+      <div>
+        <a class="brand" href="#home" aria-label="Chakravyuh home">
+          <svg class="brand-mark" aria-hidden="true"><use href="#logo"/></svg>
+          <span>Chakra<b>vyuh</b></span>
+        </a>
+        <p class="foot-text">The complete business operating system. 27+ AI-powered tools, unified in one dashboard — trusted by 10,000+ entrepreneurs, coaches, agencies, and growing teams.</p>
+      </div>
+      <nav class="foot-nav" aria-label="Footer">
+        <a href="#overview">Overview</a>
+        <a href="#features">Features</a>
+        <a href="#showcase">Showcase</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+    <div class="wrap foot-bottom">
+      <span>© <span id="year">2026</span> Chakravyuh. All rights reserved.</span>
+      <span>Privacy Policy</span>
+    </div>
+  </footer>
+
+  <!-- REGISTRATION -->
+  <dialog id="register" aria-labelledby="reg-title">
+    <div class="reg-head">
+      <form method="dialog" class="reg-close"><button aria-label="Close registration">×</button></form>
+      <h2 id="reg-title">Registration now</h2>
+      <p class="reg-sub">Tell us a little about you and we’ll get your account started.</p>
+    </div>
+    <div class="reg-body">
+    <form id="reg-form" novalidate>
+      <div class="f-row">
+        <div class="field">
+          <label for="f-name">Name <span class="req" aria-hidden="true">*</span></label>
+          <div class="input"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c.6-3.6 3.7-5.6 7.5-5.6s6.9 2 7.5 5.6"/></svg><input id="f-name" type="text" name="name" required autocomplete="name" placeholder="Your full name"></div>
+          <p class="f-err" id="e-name"></p>
+        </div>
+        <div class="field">
+          <label for="f-phone">Phone <span class="req" aria-hidden="true">*</span></label>
+          <div class="input"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg><input id="f-phone" type="tel" name="phone" required autocomplete="tel" inputmode="tel" placeholder="+91 98765 43210"></div>
+          <p class="f-err" id="e-phone"></p>
+        </div>
+      </div>
+      <div class="field">
+        <label for="f-email">Email <span class="req" aria-hidden="true">*</span></label>
+        <div class="input"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/></svg><input id="f-email" type="email" name="email" required autocomplete="email" placeholder="you@company.com"></div>
+        <p class="f-err" id="e-email"></p>
+      </div>
+      <div class="field">
+        <label for="f-website">Website <span class="opt">(optional)</span></label>
+        <div class="input"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><input id="f-website" type="url" name="website" placeholder="https://" autocomplete="url"></div>
+        <p class="f-err" id="e-website"></p>
+      </div>
+      <fieldset class="plans-pick" id="plan-group">
+        <legend>Plan <span class="req" aria-hidden="true">*</span></legend>
+        <label class="pick"><input type="radio" name="plan" value="Basic Plan — ₹11,799 / 3 months"><span class="card-pick"><span class="radio"></span><span class="p-name">Basic</span><span class="p-meta"><b>₹11,799</b>3 months</span></span></label>
+        <label class="pick"><input type="radio" name="plan" value="Standard Plan — ₹28,320 / 6 months"><span class="card-pick"><span class="radio"></span><span class="p-name">Standard</span><span class="p-meta"><b>₹28,320</b>6 months</span></span></label>
+        <label class="pick"><input type="radio" name="plan" value="Pro Plan — ₹49,560 / 1 year"><span class="card-pick"><span class="radio"></span><span class="p-name">Pro</span><span class="p-meta"><b>₹49,560</b>1 year</span></span></label>
+        <p class="f-err" id="e-plan"></p>
+      </fieldset>
+      <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="company_hp" tabindex="-1" autocomplete="off"></label></div>
+      <p class="form-msg" id="reg-msg" role="status" aria-live="polite"></p>
+      <button class="btn btn-primary btn-block" type="submit" id="reg-submit">Submit</button>
+      <p class="fine">We only use these details to set up your account and contact you.</p>
+    </form>
+    <div class="reg-done" id="reg-done" hidden></div>
+    </div>
+  </dialog>
+
+  
+
+<script>
+(() => {
+  'use strict';
+  const $ = (s, c = document) => c.querySelector(s);
+  const $$ = (s, c = document) => [...c.querySelectorAll(s)];
+  const root = document.documentElement;
+  root.classList.remove('no-js');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- Header: scrolled state + mobile menu ---------- */
+  const header = $('.site-header');
+  const menuBtn = $('.menu-btn');
+  const nav = $('#primary-nav');
+  const onScroll = () => header.classList.toggle('scrolled', scrollY > 12);
+  onScroll();
+  addEventListener('scroll', onScroll, { passive: true });
+
+  const setMenu = open => {
+    menuBtn.setAttribute('aria-expanded', String(open));
+    nav.classList.toggle('open', open);
+  };
+  menuBtn.addEventListener('click', () => setMenu(menuBtn.getAttribute('aria-expanded') !== 'true'));
+  nav.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+  addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+  addEventListener('resize', () => { if (innerWidth > 860) setMenu(false); });
+
+  /* ---------- Active nav link ---------- */
+  const links = $$('.nav-links a');
+  const sections = links.map(a => $(a.getAttribute('href'))).filter(Boolean);
+  if ('IntersectionObserver' in window) {
+    const navIO = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (en.isIntersecting) {
+          links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + en.target.id));
+        }
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    sections.forEach(s => navIO.observe(s));
+  }
+
+  /* ---------- Reveal on scroll ---------- */
+  const revealEls = $$('.reveal');
+  revealEls.forEach(el => { if (el.dataset.delay) el.style.setProperty('--d', el.dataset.delay + 'ms'); });
+  if (reduced || !('IntersectionObserver' in window)) {
+    revealEls.forEach(el => el.classList.add('in'));
+  } else {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    revealEls.forEach(el => io.observe(el));
+  }
+
+  /* ---------- Count-up stats ---------- */
+  const fmt = n => n.toLocaleString('en-IN');
+  const countUp = el => {
+    const target = +el.dataset.count, suffix = el.dataset.suffix || '';
+    if (reduced) { el.textContent = fmt(target) + suffix; return; }
+    const t0 = performance.now(), dur = 1400;
+    const tick = t => {
+      const p = Math.min((t - t0) / dur, 1);
+      el.textContent = fmt(Math.round(target * (1 - Math.pow(1 - p, 3)))) + suffix;
+      if (p < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  };
+  if ('IntersectionObserver' in window) {
+    const cio = new IntersectionObserver(entries => {
+      entries.forEach(en => { if (en.isIntersecting) { countUp(en.target); cio.unobserve(en.target); } });
+    }, { threshold: 0.6 });
+    $$('[data-count]').forEach(el => cio.observe(el));
+  }
+
+  /* ---------- Product showcase tabs ---------- */
+  const screens = {
+    'dashboard': {
+      title: 'Dashboard',
+      text: 'An Overview dashboard with a CEO intelligence view of your whole business.',
+      list: ['14 KPIs grouped by area, with drag to reorder and show/hide', 'Marketing & Leads, Sales & Revenue, Operations and Messaging', 'Filter by staff and date range, with report export']
+    },
+    'lead-generation': {
+      title: 'Lead Generation',
+      text: 'Pick a tool to start capturing, engaging and converting leads.',
+      list: ['Ecom storefront, checkout and order management', 'Sites: funnels and landing pages from premium templates', 'Chat Widget, Forms, Ad Launcher, AI Social, Vibe Prospecting and branded short URLs']
+    },
+    'sites': {
+      title: 'Sites',
+      text: 'Manage funnels and landing pages, publish them live and preview each page.',
+      list: ['Pages list with published and active status', 'Live toggle and one-click share', 'Analytics, Tracking and Settings tabs for every site']
+    },
+    'crm-pipeline': {
+      title: 'Lead Management',
+      text: 'A visual sales pipeline to move every opportunity from first touch to closed deal.',
+      list: ['Stages from New Lead to Closed Won, including Discovery Call, Proposal Sent and Negotiation', 'Leads, Pipeline, Follow-up, Contacts and Contact Group views', 'AI Score, Stage Settings and Analytics']
+    },
+    'automation': {
+      title: 'Lead Automation',
+      text: 'Automate outreach across every channel from a single place.',
+      list: ['Email Marketing: campaigns, automations, segmentation, templates, SMTP and analytics', 'WhatsApp Business API: templates, campaigns, team inbox, wallet and compliance', 'Visual automation builder and Bulk Campaigns']
+    },
+    'whatsapp-api': {
+      title: 'WhatsApp Business API',
+      text: 'Connect the Meta Cloud API for templates, broadcasts, team inbox and credits.',
+      list: ['Account status, messaging health and quality rating at a glance', 'Messaging tier, daily limit and remaining quota', 'Templates, Single Send, Knowledge Base, Setup and Compliance']
+    },
+    'analytics': {
+      title: 'Analytics',
+      text: 'A live, cross-channel overview with a date picker and export.',
+      list: ['Email, calls, WhatsApp, SMS and pipeline in one view', 'Revenue, forms, site traffic and Instagram', 'Community, Zoom and AI Brain insights']
+    },
+    'settings': {
+      title: 'Settings',
+      text: 'Everything that makes the platform yours, from branding to domains.',
+      list: ['Branding with white-label appearance, plus custom Domains', 'Staff, roles and permissions, Tags, Fields, Values and Templates', 'App Store, Wallet, Notifications and Deleted Items']
+    },
+    'vault': {
+      title: 'Vault',
+      text: 'A centralized media library for all your uploaded files and assets.',
+      list: ['Images and video in one place', 'Search, folders, reorder and sort', 'Grid and list views with storage usage shown']
+    },
+    'get-started': {
+      title: 'Get Started',
+      text: 'A guided checklist that takes you from sign-up to a live setup.',
+      list: ['Connect Meta for ads, lead forms and social automation', 'Publish your first page, connect a custom domain and invite your team', 'Mobile app on Google Play and the App Store']
+    }
+  };
+  const tabs = $$('.tabs [role="tab"]');
+  const panel = $('#panel');
+  const scImg = $('#sc-img'), scTitle = $('#sc-title'), scText = $('#sc-text'), scList = $('#sc-list');
+
+  const showTab = (key, focus) => {
+    const s = screens[key];
+    if (!s) return;
+    tabs.forEach(t => {
+      const on = t.dataset.key === key;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      if (on) {
+        panel.setAttribute('aria-labelledby', t.id);
+        if (focus) t.focus();
+        t.scrollIntoView({ block: 'nearest', inline: 'center', behavior: reduced ? 'auto' : 'smooth' });
+      }
+    });
+    scImg.src = `assets/screens/${key}.webp`;
+    scImg.alt = `${s.title} screen of the Chakravyuh dashboard`;
+    scTitle.textContent = s.title;
+    scText.textContent = s.text;
+    scList.replaceChildren(...s.list.map(txt => Object.assign(document.createElement('li'), { textContent: txt })));
+    if (!reduced) {
+      panel.classList.remove('swap'); void panel.offsetWidth; panel.classList.add('swap');
+    }
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => showTab(t.dataset.key));
+    t.addEventListener('keydown', e => {
+      const k = e.key;
+      let n = null;
+      if (k === 'ArrowRight') n = (i + 1) % tabs.length;
+      else if (k === 'ArrowLeft') n = (i - 1 + tabs.length) % tabs.length;
+      else if (k === 'Home') n = 0;
+      else if (k === 'End') n = tabs.length - 1;
+      if (n !== null) { e.preventDefault(); showTab(tabs[n].dataset.key, true); }
+    });
+  });
+  showTab('dashboard');
+
+  // "See it" links from feature cards and steps
+  $$('[data-show]').forEach(btn => btn.addEventListener('click', () => {
+    showTab(btn.dataset.show);
+    $('#showcase').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
+  }));
+
+  /* ---------- Registration dialog + lead capture ---------- */
+  // Paste your Google Apps Script Web App URL here (see google-sheet/SETUP.md).
+  // Every submitted form is appended as a new row in your Google Sheet.
+  const LEADS_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxlJBTPFBKmRJzDZATQnMMoxxWxUkuu7YAJ-pysatqcDFsZ6t_8VdOQR1XBQouTAy4_ZQ/exec';
+
+  const dlg = $('#register');
+  const form = $('#reg-form');
+  const msg = $('#reg-msg');
+  const done = $('#reg-done');
+  const submitBtn = $('#reg-submit');
+  const planGroup = $('#plan-group');
+  const openReg = plan => {
+    done.hidden = true; form.hidden = false;
+    if (plan) { const r = $$('input[name="plan"]', form).find(i => i.value === plan); if (r) r.checked = true; }
+    msg.textContent = ''; msg.className = 'form-msg';
+    if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
+    form.elements.name.focus();
+  };
+  $$('[data-open-register]').forEach(b => b.addEventListener('click', () => openReg(b.dataset.plan)));
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); }); // click on backdrop
+
+  const fieldErr = (n, text) => {
+    const el = $('#e-' + n); if (el) el.textContent = text || '';
+    if (n === 'plan') planGroup.classList.toggle('invalid', !!text);
+    else form.elements[n].classList.toggle('invalid', !!text);
+  };
+  const rules = {
+    name:    v => v.length < 2 ? 'Enter your full name.' : '',
+    email:   v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? '' : 'Enter a valid email, like you@company.com.',
+    phone:   v => v.replace(/\D/g, '').length >= 10 ? '' : 'Enter a phone number with at least 10 digits.',
+    website: v => { if (!v) return ''; try { const u = new URL(v); return /^https?:$/.test(u.protocol) ? '' : 'Start the website with https://'; } catch (_) { return 'Enter a full website address, like https://example.com'; } }
+  };
+  ['name', 'email', 'phone', 'website'].forEach(n => {
+    form.elements[n].addEventListener('blur', () => fieldErr(n, rules[n](form.elements[n].value.trim())));
+    form.elements[n].addEventListener('input', () => { if (form.elements[n].classList.contains('invalid')) fieldErr(n, rules[n](form.elements[n].value.trim())); });
+  });
+  $$('input[name="plan"]', form).forEach(r => r.addEventListener('change', () => fieldErr('plan', '')));
+
+  const utm = (() => {
+    const q = new URLSearchParams(location.search), o = {};
+    ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'].forEach(k => { o[k] = q.get(k) || ''; });
+    return o;
+  })();
+
+  const showDone = (lead, saved) => {
+    const details = [
+      `Name: ${lead.name}`, `Email: ${lead.email}`, `Phone: ${lead.phone}`,
+      `Website: ${lead.website || '-'}`, `Plan: ${lead.plan}`
+    ].join('\n');
+    const h = document.createElement('h3'); h.textContent = saved ? `Thanks, ${lead.name}!` : `Almost there, ${lead.name}`;
+    const p = document.createElement('p');
+    p.textContent = saved
+      ? 'We have your details and the team will contact you shortly to set up your account.'
+      : 'We could not send your details automatically. Email them to connect@chakravyuh.ai or call +91 7798209777 and the team will set up your account.';
+    const tick = document.createElement('div'); tick.className = 'tick';
+    tick.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+    const sum = document.createElement('div'); sum.className = 'sum'; sum.textContent = details;
+    const row = document.createElement('div'); row.className = 'copy-row';
+    const copy = document.createElement('button'); copy.type = 'button'; copy.textContent = 'Copy details';
+    copy.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(details); copy.textContent = 'Copied'; }
+      catch (_) { copy.textContent = 'Select and copy above'; }
+    });
+    const close = document.createElement('button'); close.type = 'button'; close.textContent = 'Close';
+    close.addEventListener('click', () => dlg.close());
+    row.append(copy, close);
+    done.replaceChildren(tick, h, p, sum, row);
+    form.hidden = true; done.hidden = false;
+    if (saved) form.reset();
+  };
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const f = form.elements;
+    let firstBad = null;
+    ['name', 'email', 'phone', 'website'].forEach(n => {
+      const err = rules[n](f[n].value.trim()); fieldErr(n, err);
+      if (err && !firstBad) firstBad = f[n];
+    });
+    const plan = (form.querySelector('input[name="plan"]:checked') || {}).value || '';
+    fieldErr('plan', plan ? '' : 'Choose a plan to continue.');
+    if (!plan && !firstBad) firstBad = form.querySelector('input[name="plan"]');
+    if (firstBad) { msg.className = 'form-msg'; msg.textContent = 'Please fix the highlighted fields.'; firstBad.focus(); return; }
+    msg.textContent = '';
+    if (f.company_hp.value) { showDone({ name: f.name.value.trim(), email: '', phone: '', website: '', plan }, true); return; } // bot
+
+    const lead = {
+      name: f.name.value.trim(), email: f.email.value.trim(), phone: f.phone.value.trim(),
+      website: f.website.value.trim(), plan,
+      page: location.href.split('#')[0], referrer: document.referrer || '',
+      submittedAt: new Date().toISOString(), ...utm
+    };
+    submitBtn.disabled = true;
+    const label = submitBtn.textContent;
+    submitBtn.innerHTML = '<span class="spin" aria-hidden="true"></span> Sending…';
+    let saved = false;
+    if (LEADS_ENDPOINT) {
+      try {
+        // text/plain keeps this a "simple" request, so Apps Script accepts it without a CORS preflight.
+        await fetch(LEADS_ENDPOINT, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(lead) });
+        saved = true;
+      } catch (_) { saved = false; }
+    }
+    submitBtn.disabled = false; submitBtn.textContent = label;
+    showDone(lead, saved);
+  });
+
+  /* ---------- Footer year ---------- */
+  const y = $('#year'); if (y) y.textContent = new Date().getFullYear();
+})();
+
+</script>
+
+</body></html>
